@@ -104,3 +104,41 @@ Fields: `event_id`, `event_type`, `event_time`, `user_id`, `session_id`, `produc
 Real-time e-commerce event streaming with Python, Redpanda/Kafka, PostgreSQL, event validation, idempotent ingestion, Docker, and a dead-letter queue.
 
 Suggested topics: `data-engineering`, `streaming`, `kafka`, `redpanda`, `postgresql`, `python`, `docker`, `event-driven-architecture`.
+
+
+## Portfolio walkthrough
+
+A concise interview demonstration:
+
+1. Start the local services with Docker Compose and confirm the broker, database, and console are healthy.
+2. Publish a small batch of synthetic events with the producer.
+3. Follow the consumer logs and explain event validation and manual offset commits.
+4. Show one valid event in PostgreSQL and explain the idempotency key.
+5. Demonstrate an invalid event reaching the dead-letter topic.
+6. Run the analytics SQL and explain the resulting commerce metrics.
+
+## Evidence to add before sharing with recruiters
+
+Save genuine screenshots in `docs/screenshots/`:
+
+- Docker Compose service status after startup.
+- Redpanda Console showing the input and dead-letter topics.
+- Producer and consumer terminal output for a small demo batch.
+- PostgreSQL query output showing accepted events and duplicate protection.
+- Dead-letter message example with the reason it was rejected.
+- Unit-test output from `pytest -q`.
+
+Only report throughput, latency, or event counts that you measured. Record the machine, event volume, and command used; do not invent benchmark numbers.
+
+## Reliability and security notes
+
+- The sample event stream is synthetic and intended for local learning.
+- Idempotent database writes protect against duplicate event IDs; they do not by themselves guarantee end-to-end exactly-once delivery.
+- The dead-letter topic is for inspection and recovery design; define retention and replay procedures before production use.
+- Keep credentials in your local `.env` file and never commit secrets or real customer events.
+- Do not expose the demo broker, database, or console to the public internet with local-development settings.
+
+## Continuous integration
+
+The workflow in `.github/workflows/ci.yml` runs the Python unit tests on pushes and pull requests. It does not start Redpanda or PostgreSQL, so it is a fast code-level check rather than a full integration test. Use the Docker Compose demo to validate broker/database behaviour.
+
